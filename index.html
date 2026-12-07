@@ -134,6 +134,7 @@ section{position:relative}
 .phone{position:relative;justify-self:center;width:min(100%,370px);padding:14px;border-radius:30px;
   background:linear-gradient(160deg,#2a1a1e,#120b0d);border:1px solid rgba(255,245,243,.08);
   box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 80px -20px rgba(216,16,28,.45)}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:20px}
 .chat{border-radius:20px;overflow:hidden;background:#0f1418}
 .chat-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1b2329;border-bottom:1px solid rgba(255,255,255,.05)}
 .chat-top img{width:38px;height:38px;border-radius:50%;object-fit:cover}
@@ -314,29 +315,13 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(96px + env(safe-are
   <!-- 3 · PROVA VISUAL -->
   <section class="sec proof" aria-labelledby="titulo-prova">
     <div class="wrap proof-grid">
-      <div class="phone reveal" aria-label="Exemplo de mensagem no grupo">
-        <div class="chat">
-          <div class="chat-top">
-            <img src="assets/apple-touch-icon.png" width="38" height="38" alt="">
-            <div><strong>Priscila Green</strong><span>grupo no Telegram</span></div>
-          </div>
-          <div class="chat-body">
-            <div class="msg">
-              <span class="tag">Palpite do dia</span>
-              <p class="game">Time da casa x Visitante</p>
-              <p class="meta">Campeonato · hoje, 21h30</p>
-              <dl>
-                <dt>Mercado</dt><dd>Ambos marcam: sim</dd>
-                <dt>Odd mínima</dt><dd>1,80</dd>
-              </dl>
-              <p class="why"><b>Por quê:</b> os dois times marcaram em 4 dos últimos 5 jogos e o visitante vem com a defesa desfalcada.</p>
-              <time>18:02</time>
-            </div>
-            <div class="msg small">Se a odd ficar abaixo de 1,80, eu não entro. Aposte só o que não vai fazer falta.<time>18:03</time></div>
-          </div>
-        </div>
-        <p class="ilus">Exemplo ilustrativo do formato das mensagens</p>
-      </div>
+      <figure class="phone shot reveal">
+        <picture>
+          <source srcset="assets/grupo-telegram.webp" type="image/webp">
+          <img src="assets/grupo-telegram.jpg" width="761" height="897" loading="lazy" alt="Print do grupo da Priscila no Telegram, com 3.859 inscritos e as entradas do dia explicadas">
+        </picture>
+        <figcaption class="ilus">Print real do grupo · valores apostados ocultos</figcaption>
+      </figure>
 
       <div class="reveal">
         <div class="sec-head">
@@ -346,7 +331,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(96px + env(safe-are
         </div>
         <ul class="checks">
           <li><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Jogo, campeonato e horário</strong><span>Tudo no topo da mensagem, sem enrolação.</span></div></li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Mercado e odd mínima</strong><span>Até onde o palpite ainda faz sentido.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Mercado e odd</strong><span>Cada entrada com o bilhete pronto para copiar.</span></div></li>
           <li><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>A análise pré-jogo</strong><span>Momento dos times, desfalques e números recentes.</span></div></li>
           <li><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Aviso se o cenário mudar</strong><span>Escalação nova ou odd caindo? Eu aviso no grupo.</span></div></li>
         </ul>
