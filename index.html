@@ -424,22 +424,54 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(96px + env(safe-are
 
 <script>
 /* ===== Troque aqui o link do grupo ===== */
-const TELEGRAM_URL = "https://t.me/+m_Iu3H7FIdZjOWMx";
+const TELEGRAM_PADRAO = "https://t.me/+m_Iu3H7FIdZjOWMx";
+// Um convite por campanha (o Telegram conta quem entrou por cada um).
+// Escolhido por ?l=N ou por "CP N" / "LN" no nome da campanha (utm_campaign).
+const LINKS_CAMPANHA = {
+  "1": "https://t.me/+38jEmapAVU9kYTZh",
+  "2": "https://t.me/+7V2elwtwFj0wZWZh"
+};
+const TELEGRAM_URL = (function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var n = q.get("l");
+    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9])(?![0-9])/i); if (m) n = m[1]; }
+    if (n && LINKS_CAMPANHA[n]) { try { sessionStorage.setItem("pg_l", n); } catch(e){} return LINKS_CAMPANHA[n]; }
+    var salvo = null; try { salvo = sessionStorage.getItem("pg_l"); } catch(e){}
+    if (salvo && LINKS_CAMPANHA[salvo]) return LINKS_CAMPANHA[salvo];
+  } catch(e){}
+  return TELEGRAM_PADRAO;
+})();
+
+// Abre direto no app (tg://); se o app não abrir em ~1,2 s, cai no t.me.
+const TELEGRAM_APP = "tg://join?invite=" + TELEGRAM_URL.split("/+")[1];
+function abrirTelegram(){
+  var saiu = false;
+  function marca(){ if (document.hidden) saiu = true; }
+  document.addEventListener('visibilitychange', marca);
+  window.addEventListener('pagehide', function(){ saiu = true; }, { once: true });
+  window.location.href = TELEGRAM_APP;
+  setTimeout(function(){
+    document.removeEventListener('visibilitychange', marca);
+    if (!saiu && !document.hidden) window.location.href = TELEGRAM_URL;
+  }, 1200);
+}
 
 (function(){
   // Links dos botões + evento Lead do Pixel do Meta (mesma lógica da LP do Máscara)
   document.querySelectorAll('.js-cta').forEach(function(a){
     a.href = TELEGRAM_URL;
     a.addEventListener('click', function(ev){
-      if (typeof window.fbq !== 'function') return;
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) {
-        window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta });
         return;
       }
       ev.preventDefault();
-      var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta }, { eventID: eventId });
-      setTimeout(function(){ window.location.href = TELEGRAM_URL; }, 350);
+      if (typeof window.fbq === 'function') {
+        var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta }, { eventID: eventId });
+      }
+      setTimeout(abrirTelegram, 300);
     });
   });
   document.getElementById('ano').textContent = new Date().getFullYear();
