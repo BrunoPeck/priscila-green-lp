@@ -429,13 +429,23 @@ const TELEGRAM_PADRAO = "https://t.me/+m_Iu3H7FIdZjOWMx";
 // Escolhido por ?l=N ou por "CP N" / "LN" no nome da campanha (utm_campaign).
 const LINKS_CAMPANHA = {
   "1": "https://t.me/+38jEmapAVU9kYTZh",
-  "2": "https://t.me/+7V2elwtwFj0wZWZh"
+  "2": "https://t.me/+7V2elwtwFj0wZWZh",
+  "3": "https://t.me/+WAvQVXncPipkN2U5",
+  "4": "https://t.me/+1kAJI_d0ztNjZjcx",
+  "5": "https://t.me/+4KBb6AGJsiU4MmZh",
+  "6": "https://t.me/+Dhg4mRyIxHYyZjkx",
+  "7": "https://t.me/+nj752wp9Kq41MzBh",
+  "8": "https://t.me/+KFvyyUjJj79kMmJh",
+  "9": "https://t.me/+1o1_ktgzH0xhNWUx",
+  "10": "https://t.me/+osuEloYwrfhhMmMx",
+  "11": "https://t.me/+871DAQwYuulmNjlh",
+  "12": "https://t.me/+Ug1DgvxUbTpiMWIx"
 };
 const TELEGRAM_URL = (function(){
   try {
     var q = new URLSearchParams(location.search);
     var n = q.get("l");
-    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9])(?![0-9])/i); if (m) n = m[1]; }
+    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9][0-9]?)(?![0-9])/i); if (m) n = m[1]; }
     if (n && LINKS_CAMPANHA[n]) { try { sessionStorage.setItem("pg_l", n); } catch(e){} return LINKS_CAMPANHA[n]; }
     var salvo = null; try { salvo = sessionStorage.getItem("pg_l"); } catch(e){}
     if (salvo && LINKS_CAMPANHA[salvo]) return LINKS_CAMPANHA[salvo];
